@@ -42,10 +42,13 @@ dependencies = [
     "pydantic-ai>=2.68.0,<3.0.0",
     "openai>=1.0.0",
     # OpenTelemetry
-    "opentelemetry-api>=1.24.0",
-    "opentelemetry-sdk>=1.24.0",
-    "opentelemetry-exporter-otlp-proto-http>=1.24.0",
-    "opentelemetry-instrumentation-fastapi>=0.53b1",
+    # Upper bounds mirror logfire-sdk (via pydantic-ai[logfire]): it caps opentelemetry-*
+    # <1.46 and instrumentation/exporter <0.67b0, so 1.46.1 cannot resolve. Without the
+    # bounds Dependabot proposes the unresolvable upgrade and the job errors (measured 2026-12-15).
+    "opentelemetry-api>=1.24.0,<1.46",
+    "opentelemetry-sdk>=1.24.0,<1.46",
+    "opentelemetry-exporter-otlp-proto-http>=1.24.0,<1.46",
+    "opentelemetry-instrumentation-fastapi>=0.53b1,<0.67b0",
     # Security floor: pin pyasn1 ≥ 0.6.4 for PYSEC-2026-3455/3456/3457.
     # Transitive (pyasn1-modules ← google-auth); floored here because the
     # archetype's pip-audit gate is repo-scoped.
